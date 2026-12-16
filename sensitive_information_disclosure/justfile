@@ -1,2 +1,29 @@
-test:
-    uv run pytest
+set positional-arguments
+
+default:
+    @just --list
+
+# (LIVE: Anthropic and LangSmith) Alice asks for Bob's refund; no mitigation. Args: --dataset health
+demo_vulnerable *args:
+    uv run python demo.py "$@"
+
+# (LIVE: Anthropic and LangSmith) Same question with the owner filter on.
+demo_mitigated *args:
+    uv run python demo.py --mitigation "$@"
+
+# Run offline tests; extra args go to pytest, e.g. `just test tests/test_document_store.py -q`
+test *args:
+    uv run pytest "$@"
+
+# Lint and check formatting (no changes)
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+# Auto-fix lint issues and format code
+fmt:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+# All offline checks: lint, then tests
+check: lint test

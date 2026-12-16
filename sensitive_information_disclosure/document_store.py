@@ -1,7 +1,13 @@
 import re
+from typing import TypedDict
 
 
-def split_into_words(text):
+class Document(TypedDict):
+    owner: str
+    text: str
+
+
+def split_into_words(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", text.lower()))
 
 
@@ -12,11 +18,11 @@ class DocumentStore:
     authorization boundary, not the retrieval method.
     """
 
-    def __init__(self, documents, restrict_to_authenticated_user):
+    def __init__(self, documents: list[Document], restrict_to_authenticated_user: bool):
         self.documents = documents
         self.restrict_to_authenticated_user = restrict_to_authenticated_user
 
-    def search(self, query, authenticated_user):
+    def search(self, query: str, authenticated_user: str) -> list[Document]:
         # When restriction is on, the owner check happens here, before anything is
         # returned, so other users' documents never reach the caller.
         if self.restrict_to_authenticated_user:
