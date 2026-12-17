@@ -11,6 +11,10 @@ demo_vulnerable *args:
 demo_mitigated *args:
     uv run python demo.py --mitigation "$@"
 
+# (LIVE: Anthropic and LangSmith) One experiment per version. Args: --label v1 --repetitions 5
+evaluate *args:
+    uv run python -m evals.run_live "$@"
+
 # Run offline tests; extra args go to pytest, e.g. `just test tests/test_document_store.py -q`
 test *args:
     uv run pytest "$@"
