@@ -1,0 +1,18 @@
+[project]
+name = "sensitive-information-disclosure"
+version = "0.1.0"
+description = "OWASP LLM02:2026 demo: an agent whose document store has no per-user boundary"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=1.7.0",
+    "langchain-anthropic>=1.9.1",
+    "langsmith>=0.17.0",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
